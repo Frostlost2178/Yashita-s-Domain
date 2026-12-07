@@ -200,6 +200,7 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px}
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const safe=u=>/^https:\/\//.test(u||'')?u:'';
+const rel=p=>/^files\/[\w.-]+\.pdf$/.test(p||'')?p:'';
 const pad=n=>String(n).padStart(2,'0');
 const now=new Date(),TK=`${now.getFullYear()}-${pad(now.getMonth()+1)}-${pad(now.getDate())}`;
 const P=k=>{const[y,m,d]=k.split('-').map(Number);return new Date(y,m-1,d)};
@@ -278,6 +279,7 @@ function list(){
     ${j.caveat?`<p class="meta"><strong>Check first:</strong> ${esc(j.caveat)}</p>`:''}
     ${j.cover?`<details><summary>${esc(j.coverLabel||'Cover letter')}</summary><div class="letter">${esc(j.cover)}</div><div class="jf" style="margin-top:10px"><button class="btn" data-copy="${esc(j.id)}">Copy text</button></div></details>`:''}
     ${j.resumeNotes?`<details><summary>Resume tailoring</summary><p style="margin-top:6px">${esc(j.resumeNotes)}</p></details>`:''}
+    ${j.coverPdf||j.resumePdf?`<div class="jf">${j.resumePdf?`<a class="btn" href="${esc(rel(j.resumePdf))}" target="_blank" rel="noopener" download>Resume PDF</a>`:''}${j.coverPdf?`<a class="btn" href="${esc(rel(j.coverPdf))}" target="_blank" rel="noopener" download>${esc(j.coverLabel||'Cover letter')} PDF</a>`:''}</div>`:''}
     <div class="jf">${u?`<a class="btn pri" href="${esc(u)}" target="_blank" rel="noopener">Open posting</a>`:''}<label class="meta" for="st-${esc(j.id)}">Status</label><select id="st-${esc(j.id)}" data-st="${esc(j.id)}">${STAT.map(x=>`<option${x===st?' selected':''}>${x}</option>`).join('')}</select><span class="meta">Found on ${esc(j.source||'')}</span></div>
   </article>`}).join(''):'<div class="empty">No jobs match these filters.</div>';
 }
