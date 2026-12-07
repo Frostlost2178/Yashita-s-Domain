@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "site",
+      "runtimeExecutable": "powershell.exe",
+      "runtimeArgs": ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "C:\\Users\\gaura\\AppData\\Local\\Temp\\claude\\s\\666737729760\\scratchpad\\serve.ps1", "-Root", "C:\\Users\\gaura\\OneDrive\\Documents\\GitHub\\Yashita's Domain\\docs"],
+      "port": 8765
+    }
+  ]
+}
