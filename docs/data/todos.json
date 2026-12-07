@@ -1,0 +1,12 @@
+[
+{"id":"t1","text":"Create a CalCareers account and take the online Legal Assistant exam (needed for CalVCB)","due":"2026-12-07","done":false},
+{"id":"t2","text":"Submit CalVCB application on CalCareers: STD 678 + Statement of Qualifications (+ resume)","due":"2026-12-08","done":false},
+{"id":"t3","text":"Open the Jacobson Urbanic posting, paste the description to Claude for a final check, then apply","due":"2026-12-08","done":false},
+{"id":"t9","text":"Sign in to LinkedIn in Claude's browser pane so your profile can be read and matched to your resume","due":"2026-12-08","done":false},
+{"id":"t6","text":"Ask Suzette to confirm the GQ North internship dates on your resume (Aug 2025 to Aug 2026)","due":"2026-12-09","done":false},
+{"id":"t7","text":"Fill in the Community Involvement line on your resume (temple name, dates, duties, hours)","due":"2026-12-09","done":false},
+{"id":"t4","text":"Confirm how to apply for the Federal Defender Panel Assistant job, then send cover letter + resume","due":"2026-12-10","done":false},
+{"id":"t5","text":"Take the CalCareers Analyst exam (opens PERB Analyst I and other state analyst jobs)","due":"2026-12-11","done":false},
+{"id":"t10","text":"Check careers pages of Sacramento business firms (Boutin Jones, Downey Brand, Weintraub Tobin, Kronick Moskovitz) for assistant or clerk openings","due":"2026-12-12","done":false},
+{"id":"t8","text":"Connect Google Calendar and Gmail to Claude so deadlines and reminders sync","due":"2026-12-07","done":true}
+]

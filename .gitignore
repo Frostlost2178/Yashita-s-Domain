@@ -1,0 +1,5 @@
+# AI Job Search framework (local copy). /setup writes personal profile data
+# into its tracked files, so keep it out of this repo.
+ai-job-search/
+# Private application dashboard (GPA, job notes)
+job-desk/

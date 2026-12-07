@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gaurav Kumar Application Desk</title>
+<meta name="description" content="Gap-year job search for law school: small business and transactional law, Sacramento area.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a law office docket for one person's job search, calm and exact
+   IDEA a court docket and filing queue: matters ranked, deadlines ruled, nothing missed
+   PICTURE the apply-next queue: stacked score bars showing why each job is next
+   COLOUR deep green ground up top, white below, lime-white figures, coral for deadlines
+   TYPE Inter Tight 800/700 display + Inter text
+   LAYOUT green band with title and figures; queue chart beside today's tasks; jobs board; docket calendar; method */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1613);--ink:light-dark(#11201b,#e6efeb);--mut:light-dark(#506159,#9db1aa);--line:light-dark(#dbe4e0,#21322d);--card:light-dark(#f4f8f6,#12201c);--g:#00463c;--g3:#0b5a4d;--lime:#e6f5c8;--coral:#ff6f59;--acc:light-dark(#00695a,#7fd6c2);--c1:light-dark(#0b6e5f,#3fb39c);--c2:#ff6f59;--c3:light-dark(#5b7ee5,#8ea8f5);--c4:light-dark(#b8901a,#e0bd4e);--c5:light-dark(#8fc9ba,#2f6f62)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;letter-spacing:-.02em;line-height:1.05;margin:0}
+h1{font-size:clamp(34px,4.6vw,52px);font-weight:800;text-wrap:balance}
+h2{font-size:clamp(24px,2.6vw,32px)}
+h3{font-size:19px}
+a{color:var(--acc)}
+p{margin:0}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.top{background:var(--g);color:#fff;padding-bottom:0}
+.lede{color:#d3e6df;margin-top:12px;max-width:64ch}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5em,1fr));margin-top:28px;border-top:1px solid #2a7a6c}
+.fig{padding:16px 16px 20px 0}
+.fig b{display:block;font:800 clamp(28px,3.4vw,40px)/1 "Inter Tight",sans-serif;color:var(--lime);white-space:nowrap}
+.fig span{display:block;font-size:14px;color:#c9dfd8;margin-top:6px}
+.fig.hot b{color:#ffb4a7}
+nav.scroll{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:2px;overflow-x:auto;padding:0 max(5vw,16px)}
+nav a{flex:none;padding:15px 12px;text-decoration:none;color:var(--mut);font-weight:600;font-size:15px;border-bottom:3px solid transparent}
+nav a.on{color:var(--ink);border-color:var(--g)}
+.lead{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:36px;align-items:start}
+.sub{color:var(--mut);margin-top:6px;font-size:15px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin:14px 0 6px;font-size:14px;color:var(--mut)}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.q{list-style:none;margin:8px 0 0;padding:0}
+.q li{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr) 2.6em;gap:14px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.q .nm{font-weight:600;line-height:1.25}
+.q .nm small{display:block;font-weight:400;color:var(--mut);font-size:13px;margin-top:2px}
+.q .st{display:flex;height:22px;border-radius:5px;overflow:hidden;background:var(--card)}
+.q .st i{display:block;height:100%}
+.q .sc{font:700 20px/1 "Inter Tight",sans-serif;text-align:right;font-variant-numeric:tabular-nums}
+.q a{color:inherit;text-decoration:none}.q a:hover .nm{text-decoration:underline}
+.tier{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:99px;margin-left:6px;vertical-align:1px;white-space:nowrap}
+.t-today{background:color-mix(in srgb,var(--coral) 24%,transparent)}
+.t-week{background:color-mix(in srgb,var(--c3) 22%,transparent)}
+.t-back{background:var(--card);border:1px solid var(--line)}
+.t-low{background:var(--card);color:var(--mut)}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
+.todo{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line)}
+.todo:last-child{border-bottom:0}
+.todo input{width:22px;height:22px;margin-top:2px;accent-color:var(--g);flex:none}
+.todo.done .tx{text-decoration:line-through;color:var(--mut)}
+.meta{font-size:14px;color:var(--mut)}
+.od{color:var(--coral);font-weight:600}
+button,select,input,textarea{font:inherit;font-size:16px;color:inherit}
+.btn{min-height:44px;padding:8px 16px;border:1px solid var(--line);background:var(--bg);border-radius:8px;cursor:pointer;font-weight:600}
+.btn:hover{border-color:var(--acc)}
+.btn.pri{background:var(--g);color:#fff;border-color:var(--g)}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.addrow{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.addrow input{min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
+.addrow input[type=text]{flex:1 1 12em}
+.bar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:end;margin:18px 0 12px}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.tools input[type=search],.tools select{min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
+.tools input[type=search]{flex:1 1 15em}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 18px}
+.chip{min-height:40px;padding:6px 14px;border:1px solid var(--line);border-radius:99px;background:var(--bg);cursor:pointer;font-size:15px;font-weight:500}
+.chip[aria-pressed=true]{background:var(--g);border-color:var(--g);color:#fff}
+.count{color:var(--mut);font-size:15px;white-space:nowrap}
+.jobs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,520px),1fr));gap:16px}
+.job{border:1px solid var(--line);border-radius:12px;padding:18px;background:var(--bg);display:flex;flex-direction:column;gap:12px}
+.jh{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:start}
+.co{color:var(--mut);margin-top:5px;font-size:15px}
+.badge{width:62px;height:62px;border-radius:50%;display:grid;place-items:center;font:800 22px/1 "Inter Tight",sans-serif;background:conic-gradient(var(--g) calc(var(--p)*1%),var(--line) 0);position:relative}
+.badge::before{content:"";position:absolute;inset:6px;border-radius:50%;background:var(--bg)}
+.badge span{position:relative}
+.mini{display:flex;height:8px;border-radius:4px;overflow:hidden;background:var(--card)}
+.mini i{display:block;height:100%}
+.why-score{font-size:13px;color:var(--mut)}
+.kv{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:15px}
+.kv b{font-weight:600}
+.pill{display:inline-block;font-size:13px;padding:1px 9px;border-radius:99px;background:var(--card);border:1px solid var(--line);white-space:nowrap}
+.pill.warn{border-color:transparent;background:color-mix(in srgb,var(--c4) 25%,transparent)}
+.pill.soon{border-color:transparent;background:color-mix(in srgb,var(--coral) 25%,transparent);font-weight:600}
+.lab{font-size:14px;font-weight:600;color:var(--mut);margin-bottom:4px}
+details{border-top:1px solid var(--line);padding-top:10px}
+summary{cursor:pointer;font-weight:600;min-height:32px}
+.letter{white-space:pre-wrap;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:16px;font-size:15px;max-height:480px;overflow:auto;margin-top:8px}
+.jf{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:auto}
+.jf select{min-height:44px;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
+.mhead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.dock{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:32px;align-items:start}
+.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.grid div{border-right:1px solid var(--line);border-bottom:1px solid var(--line);min-height:88px;padding:6px;font-size:13px}
+.grid .dow{min-height:0;font-weight:600;color:var(--mut);background:var(--card)}
+.grid .out{background:var(--card)}
+.grid .today{box-shadow:inset 0 0 0 2px var(--g)}
+.grid .n{font-weight:600}
+.ev{display:block;margin-top:4px;padding:2px 5px;border-radius:4px;background:color-mix(in srgb,var(--c1) 16%,transparent);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:1.35}
+.ev.dl{background:color-mix(in srgb,var(--coral) 24%,transparent);font-weight:600}
+.ev.done{text-decoration:line-through;opacity:.55}
+.method{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px}
+.rule{display:grid;grid-template-columns:3.2em minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.rule b{font:800 22px/1 "Inter Tight",sans-serif;white-space:nowrap}
+.gpa{display:grid;grid-template-columns:repeat(auto-fit,minmax(8.5em,1fr));gap:12px;margin:14px 0}
+.gpa div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px}
+.gpa b{display:block;font:800 30px/1.1 "Inter Tight",sans-serif}
+.trend .r{display:grid;grid-template-columns:6.5em minmax(0,1fr) 3em;gap:10px;align-items:center;font-size:14px;margin:4px 0}
+.trend .r span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.trend .t{height:10px;background:var(--line);border-radius:3px;overflow:hidden}
+.trend .t i{display:block;height:100%;background:var(--acc)}
+.empty{padding:18px;border:1px dashed var(--line);border-radius:10px;color:var(--mut)}
+footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px}
+#msg{min-height:1.4em;font-size:14px;color:var(--mut);margin-top:8px}
+@media(max-width:900px){.lead,.dock,.method{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.q li{grid-template-columns:minmax(0,1fr) 2.4em;row-gap:6px}.q .st{grid-column:1/-1;grid-row:2}.grid div{min-height:58px;padding:3px;font-size:12px}.ev{font-size:0;height:6px;padding:0;margin-top:3px}.bar{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:no-preference){.q .st i{animation:grow .7s ease-out both}@keyframes grow{from{transform:scaleX(0);transform-origin:left}}}
+</style>
+</head>
+<body>
+<header class="band top"><div class="wrap">
+  <h1>Gaurav Kumar's application desk</h1>
+  <p class="lede">Gap-year roles in Sacramento, Davis, Rocklin, Elk Grove and remote, ranked by how much each one builds a law school application aimed at small business and transactional law.</p>
+  <div class="figs">
+    <div class="fig"><b>3.68</b><span>LSAC GPA</span></div>
+    <div class="fig hot"><b id="fNext">–</b><span id="fNextL">Next deadline</span></div>
+    <div class="fig"><b id="fReady">–</b><span>Ready to send</span></div>
+    <div class="fig"><b id="fOpen">–</b><span>Open jobs</span></div>
+    <div class="fig"><b id="fDone">–</b><span>Applied</span></div>
+  </div>
+</div></header>
+<nav class="scroll"><a href="#next">Apply next</a><a href="#jobs">All jobs</a><a href="#calendar">Calendar</a><a href="#method">How it ranks</a></nav>
+
+<section class="band" id="next"><div class="wrap lead">
+  <div>
+    <h2>Apply next</h2>
+    <p class="sub">Each bar is a job's apply-next score out of 100. The colors show where the points come from.</p>
+    <div class="legend"><span><i style="background:var(--c1)"></i>Law school value</span><span><i style="background:var(--c2)"></i>Deadline</span><span><i style="background:var(--c3)"></i>Materials ready</span><span><i style="background:var(--c4)"></i>No exam needed</span><span><i style="background:var(--c5)"></i>Freshly posted</span></div>
+    <ol class="q" id="queue"></ol>
+  </div>
+  <aside class="panel">
+    <h3>Today's tasks</h3>
+    <div id="todos"></div>
+    <form class="addrow" id="addTodo"><input type="text" id="tText" placeholder="Add a task" aria-label="Task" required><input type="date" id="tDue" aria-label="Due date"><button class="btn pri" type="submit">Add</button></form>
+  </aside>
+</div></section>
+
+<section class="band" id="jobs" style="background:var(--card)"><div class="wrap">
+  <div class="bar"><div><h2>All jobs</h2><p class="sub">Search, filter and sort. Status changes save in this browser.</p></div><span class="count" id="count"></span></div>
+  <div class="tools">
+    <input type="search" id="q" placeholder="Search employer, title or keyword" aria-label="Search jobs">
+    <label class="meta" for="sort">Sort by</label>
+    <select id="sort"><option value="score">Apply-next score</option><option value="deadline">Deadline</option><option value="fit">Law school value</option><option value="pay">Pay</option><option value="newest">Newest</option><option value="employer">Employer A to Z</option></select>
+  </div>
+  <div class="chips" id="chips"></div>
+  <div class="jobs" id="jobList"></div>
+</div></section>
+
+<section class="band" id="calendar"><div class="wrap dock">
+  <div>
+    <div class="mhead"><button class="btn" id="prev" aria-label="Previous month">‹</button><h3 id="mname">Month</h3><button class="btn" id="nextm" aria-label="Next month">›</button></div>
+    <div class="grid" id="cal"></div>
+    <p class="meta" style="margin-top:8px">Coral: application deadline. Green: task.</p>
+  </div>
+  <div>
+    <h2>All tasks</h2>
+    <div id="allTodos" style="margin-top:10px"></div>
+    <div class="addrow"><button class="btn" id="copy">Copy my updates for Claude</button></div>
+    <p id="msg"></p>
+  </div>
+</div></section>
+
+<section class="band" id="method" style="background:var(--card)"><div class="wrap method">
+  <div>
+    <h2>How the apply-next score works</h2>
+    <p class="sub">Out of 100. Law school value carries the most weight, because the point of every job is a stronger, more coherent application.</p>
+    <div class="rule"><b>40</b><span><strong>Law school value.</strong> 5 = transactional or business legal work under attorneys; 4 = legal work with attorney supervision or small business law; 3 = state legal office or court support; 2 = intake or litigation support; 1 = weak link.</span></div>
+    <div class="rule"><b>25</b><span><strong>Deadline.</strong> 25 if it closes within 2 days, 20 within a week, 12 within two weeks, 6 later. Open-until-filled jobs get 8, since they can close any day.</span></div>
+    <div class="rule"><b>15</b><span><strong>Materials ready.</strong> 15 when the cover letter and resume are done, 5 when not started.</span></div>
+    <div class="rule"><b>10</b><span><strong>No exam needed.</strong> 10 when you can apply today, 3 when a state exam or eligibility step comes first.</span></div>
+    <div class="rule"><b>10</b><span><strong>Freshly posted.</strong> 10 if posted in the last week, 6 within three weeks, 2 older. Early applicants get read first.</span></div>
+    <p class="sub" style="margin-top:12px">70 or more, or a deadline within 2 days: apply today. 55 to 69: this week. Law school value of 2 or less: only if time allows.</p>
+  </div>
+  <div>
+    <h2>GPA, the way LSAC sees it</h2>
+    <div class="gpa"><div><b>3.68</b><span class="meta">LSAC cumulative</span></div><div><b>3.66</b><span class="meta">UCSD degree GPA</span></div><div><b>120</b><span class="meta">Semester units</span></div></div>
+    <p>LSAC counts every graded college course: UCSD's 165 quarter units plus 10 community college units, all A's. A+ counts as 4.33, and both attempts of a retaken course count.</p>
+    <div class="trend" id="trend" style="margin-top:14px"></div>
+    <p class="meta" style="margin-top:8px">UCSD term GPAs, showing the climb after 2022.</p>
+  </div>
+</div></section>
+<footer class="band"><div class="wrap">Updated daily. Job details come from each employer's posting; open the posting to confirm it is still accepting applications.</div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const safe=u=>/^https:\/\//.test(u||'')?u:'';
+const pad=n=>String(n).padStart(2,'0');
+const now=new Date(),TK=`${now.getFullYear()}-${pad(now.getMonth()+1)}-${pad(now.getDate())}`;
+const P=k=>{const[y,m,d]=k.split('-').map(Number);return new Date(y,m-1,d)};
+const days=k=>Math.round((P(k)-P(TK))/864e5);
+const fmt=k=>P(k).toLocaleDateString('en-US',{month:'short',day:'numeric'});
+const STAT=['Not started','Materials ready','Applied','Interview','Offer','Closed or passed'];
+const DONE=['Applied','Interview','Offer','Closed or passed'];
+const terms=[["Sum '21",4.00],["Fall '21",3.91],["Win '22",3.77],["Spr '22",2.92],["Fall '22",2.88],["Win '23",3.56],["Spr '23",3.53],["Sum '23",3.89],["Fall '23",4.00],["Win '24",3.70],["Spr '24",3.50],["Sum '24",3.57],["Fall '24",3.50],["Win '25",3.66],["Spr '25",3.85]];
+$('trend').innerHTML=terms.map(t=>`<div class="r"><span>${t[0]}</span><span class="t"><i style="width:${(t[1]-2)/2*100}%"></i></span><span>${t[1].toFixed(2)}</span></div>`).join('');
+
+let jobs=[],todos=[],store={status:{},done:{},extra:[]};
+try{store=Object.assign(store,JSON.parse(localStorage.getItem('gk-desk')||'{}'))}catch{}
+const save=()=>{try{localStorage.setItem('gk-desk',JSON.stringify(store))}catch{}};
+let view=new Date(now.getFullYear(),now.getMonth(),1);
+const F={q:'',sort:'score',sector:'All',status:'Active',noexam:false};
+
+function status(j){return store.status[j.id]||j.status||'Not started'}
+function parts(j){
+  const fit=(j.fit||0)/5*40;
+  let dl=8;if(j.deadline){const d=days(j.deadline);dl=d<0?0:d<=2?25:d<=7?20:d<=14?12:6}
+  const st=status(j),ready=st==='Materials ready'?15:st==='Not started'?5:0;
+  const ease=j.needsExam?3:10;
+  const ref=j.posted||j.added;const age=ref?-days(ref):30;const fresh=age<=7?10:age<=21?6:2;
+  return[fit,dl,ready,ease,fresh];
+}
+const score=j=>Math.round(parts(j).reduce((a,b)=>a+b,0));
+const expired=j=>j.deadline&&days(j.deadline)<0;
+const active=j=>!DONE.includes(status(j))&&!expired(j);
+function tier(j){const s=score(j);if(!active(j))return['Done','t-low'];if(j.deadline&&days(j.deadline)<=2||s>=70)return['Apply today','t-today'];if((j.fit||0)<=2)return['If time allows','t-low'];if(s>=55)return['This week','t-week'];return['Backlog','t-back']}
+const COLS=['var(--c1)','var(--c2)','var(--c3)','var(--c4)','var(--c5)'];
+const stack=(j,cls)=>`<span class="${cls}">${parts(j).map((p,i)=>p?`<i style="width:${p}%;background:${COLS[i]}"></i>`:'').join('')}</span>`;
+const allTodos=()=>[...todos,...store.extra].map(t=>({...t,done:store.done[t.id]??t.done}));
+
+function figs(){
+  const a=jobs.filter(active);
+  $('fOpen').textContent=a.length;
+  $('fReady').textContent=a.filter(j=>status(j)==='Materials ready').length;
+  $('fDone').textContent=jobs.filter(j=>['Applied','Interview','Offer'].includes(status(j))).length;
+  const nx=a.filter(j=>j.deadline).sort((x,y)=>x.deadline.localeCompare(y.deadline))[0];
+  $('fNext').textContent=nx?fmt(nx.deadline):'None';$('fNextL').textContent=nx?`Next deadline: ${nx.employer}`:'Next deadline';
+}
+function queue(){
+  const a=jobs.filter(active).sort((x,y)=>score(y)-score(x)).slice(0,7);
+  $('queue').innerHTML=a.length?a.map(j=>{const[t,c]=tier(j);return `<li><a href="#job-${esc(j.id)}"><span class="nm">${esc(j.employer)}<span class="tier ${c}">${t}</span><small>${esc(j.title)}${j.deadline?` · due ${fmt(j.deadline)}`:''}</small></span></a>${stack(j,'st')}<span class="sc">${score(j)}</span></li>`}).join(''):'<li class="meta">No open jobs yet.</li>';
+}
+function todoRow(t){const od=!t.done&&t.due&&days(t.due)<0;return `<label class="todo${t.done?' done':''}"><input type="checkbox" data-id="${esc(t.id)}" ${t.done?'checked':''}><span><span class="tx">${esc(t.text)}</span><br><span class="meta ${od?'od':''}">${t.due?(od?'Overdue, ':'Due ')+fmt(t.due):'No date'}</span></span></label>`}
+function drawTodos(){
+  const all=allTodos().sort((a,b)=>(a.done-b.done)||(a.due||'9').localeCompare(b.due||'9'));
+  const soon=all.filter(t=>!t.done&&(!t.due||days(t.due)<=2));
+  $('todos').innerHTML=soon.length?soon.map(todoRow).join(''):'<p class="meta" style="padding:8px 0">Nothing due in the next two days.</p>';
+  $('allTodos').innerHTML=all.length?all.map(todoRow).join(''):'<div class="empty">No tasks yet.</div>';
+}
+function chips(){
+  const sectors=['All',...new Set(jobs.map(j=>j.sector).filter(Boolean))];
+  const sts=['Active','All',...STAT];
+  $('chips').innerHTML=sectors.map(s=>`<button class="chip" data-k="sector" data-v="${esc(s)}" aria-pressed="${F.sector===s}">${s==='All'?'All types':esc(s)}</button>`).join('')+
+    `<button class="chip" data-k="noexam" data-v="1" aria-pressed="${F.noexam}">No exam needed</button>`+
+    `<select id="stf" class="chip" aria-label="Status filter">${sts.map(s=>`<option${F.status===s?' selected':''}>${s}</option>`).join('')}</select>`;
+}
+function list(){
+  let l=jobs.filter(j=>{
+    if(F.status==='Active'&&!active(j))return false;
+    if(F.status!=='Active'&&F.status!=='All'&&status(j)!==F.status)return false;
+    if(F.sector!=='All'&&j.sector!==F.sector)return false;
+    if(F.noexam&&j.needsExam)return false;
+    if(F.q){const h=[j.title,j.employer,j.location,j.summary,j.why,j.sector].join(' ').toLowerCase();if(!F.q.toLowerCase().split(/\s+/).every(w=>h.includes(w)))return false}
+    return true});
+  const by={score:(a,b)=>score(b)-score(a),deadline:(a,b)=>(a.deadline||'9').localeCompare(b.deadline||'9')||score(b)-score(a),fit:(a,b)=>(b.fit||0)-(a.fit||0)||score(b)-score(a),pay:(a,b)=>(b.payAnnual||0)-(a.payAnnual||0),newest:(a,b)=>(b.posted||b.added||'').localeCompare(a.posted||a.added||''),employer:(a,b)=>a.employer.localeCompare(b.employer)};
+  l.sort(by[F.sort]);
+  $('count').textContent=`${l.length} of ${jobs.length} jobs`;
+  $('jobList').innerHTML=l.length?l.map(j=>{const s=score(j),[t,c]=tier(j),u=safe(j.url),p=parts(j),dd=j.deadline?days(j.deadline):null,st=status(j);return `<article class="job" id="job-${esc(j.id)}">
+    <div class="jh"><div><h3>${esc(j.title)}<span class="tier ${c}">${t}</span></h3><div class="co">${esc(j.employer)} · ${esc(j.location)}</div></div><div class="badge" style="--p:${s}" title="Apply-next score"><span>${s}</span></div></div>
+    <div>${stack(j,'mini')}<p class="why-score" style="margin-top:6px">Value ${Math.round(p[0])} · Deadline ${p[1]} · Ready ${p[2]} · Ease ${p[3]} · Fresh ${p[4]}</p></div>
+    <div class="kv"><span><b>Pay</b> ${esc(j.pay||'Not listed')}</span><span><b>Deadline</b> ${j.deadline?`${fmt(j.deadline)}${dd!==null&&dd<=3&&dd>=0?' <span class="pill soon">Soon</span>':''}`:esc(j.deadlineNote||'Open until filled')}</span><span class="pill">${esc(j.sector||'')}</span>${j.needsExam?'<span class="pill warn">Exam first</span>':''}</div>
+    <div><div class="lab">The job</div><p>${esc(j.summary)}</p></div>
+    <div><div class="lab">Why it helps your application</div><p>${esc(j.why)}</p></div>
+    ${j.requirements?`<div><div class="lab">What they ask for</div><p>${esc(j.requirements)}</p></div>`:''}
+    ${j.caveat?`<p class="meta"><strong>Check first:</strong> ${esc(j.caveat)}</p>`:''}
+    ${j.cover?`<details><summary>${esc(j.coverLabel||'Cover letter')}</summary><div class="letter">${esc(j.cover)}</div><div class="jf" style="margin-top:10px"><button class="btn" data-copy="${esc(j.id)}">Copy text</button></div></details>`:''}
+    ${j.resumeNotes?`<details><summary>Resume tailoring</summary><p style="margin-top:6px">${esc(j.resumeNotes)}</p></details>`:''}
+    <div class="jf">${u?`<a class="btn pri" href="${esc(u)}" target="_blank" rel="noopener">Open posting</a>`:''}<label class="meta" for="st-${esc(j.id)}">Status</label><select id="st-${esc(j.id)}" data-st="${esc(j.id)}">${STAT.map(x=>`<option${x===st?' selected':''}>${x}</option>`).join('')}</select><span class="meta">Found on ${esc(j.source||'')}</span></div>
+  </article>`}).join(''):'<div class="empty">No jobs match these filters.</div>';
+}
+function cal(){
+  const y=view.getFullYear(),m=view.getMonth();$('mname').textContent=view.toLocaleDateString('en-US',{month:'long',year:'numeric'});
+  const ev=[...jobs.filter(j=>j.deadline).map(j=>({d:j.deadline,t:`Deadline: ${j.employer}`,dl:1,done:!active(j)})),...allTodos().filter(t=>t.due).map(t=>({d:t.due,t:t.text,dl:0,done:t.done}))];
+  const f=new Date(y,m,1).getDay(),n=new Date(y,m+1,0).getDate();
+  let h=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].map(d=>`<div class="dow">${d}</div>`).join('')+'<div class="out"></div>'.repeat(f);
+  for(let d=1;d<=n;d++){const k=`${y}-${pad(m+1)}-${pad(d)}`;h+=`<div class="${k===TK?'today':''}"><span class="n">${d}</span>${ev.filter(e=>e.d===k).map(e=>`<span class="ev${e.dl?' dl':''}${e.done?' done':''}" title="${esc(e.t)}">${esc(e.t)}</span>`).join('')}</div>`}
+  h+='<div class="out"></div>'.repeat((7-(f+n)%7)%7);$('cal').innerHTML=h;
+}
+function render(){figs();queue();drawTodos();chips();list();cal()}
+
+$('q').addEventListener('input',e=>{F.q=e.target.value.trim();list()});
+$('sort').addEventListener('change',e=>{F.sort=e.target.value;list()});
+$('chips').addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(!b)return;if(b.dataset.k==='sector')F.sector=b.dataset.v;else F.noexam=!F.noexam;chips();list()});
+$('chips').addEventListener('change',e=>{if(e.target.id==='stf'){F.status=e.target.value;list()}});
+$('jobList').addEventListener('change',e=>{const s=e.target.closest('[data-st]');if(!s)return;store.status[s.dataset.st]=s.value;save();figs();queue();cal()});
+$('jobList').addEventListener('click',async e=>{const b=e.target.closest('[data-copy]');if(!b)return;const j=jobs.find(x=>x.id===b.dataset.copy);try{await navigator.clipboard.writeText(j.cover);b.textContent='Copied'}catch{b.textContent='Select the text to copy'}setTimeout(()=>b.textContent='Copy text',2000)});
+document.addEventListener('change',e=>{const c=e.target.closest('.todo input');if(!c)return;store.done[c.dataset.id]=c.checked;save();drawTodos();cal()});
+$('addTodo').addEventListener('submit',e=>{e.preventDefault();const text=$('tText').value.trim();if(!text)return;store.extra.push({id:'u'+Date.now(),text,due:$('tDue').value||'',done:false});save();$('tText').value='';$('tDue').value='';drawTodos();cal()});
+$('prev').onclick=()=>{view=new Date(view.getFullYear(),view.getMonth()-1,1);cal()};
+$('nextm').onclick=()=>{view=new Date(view.getFullYear(),view.getMonth()+1,1);cal()};
+$('copy').onclick=async()=>{const txt='Desk updates from Gaurav: '+JSON.stringify(store);try{await navigator.clipboard.writeText(txt);$('msg').textContent='Copied. Paste it to Claude so the files in the repo match.'}catch{$('msg').textContent=txt}};
+const navs=[...document.querySelectorAll('nav a')];
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting)navs.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+x.target.id))}),{rootMargin:'-35% 0px -60% 0px'});
+['next','jobs','calendar','method'].forEach(id=>io.observe($(id)));
+
+render();
+Promise.all(['data/jobs.json','data/todos.json'].map(u=>fetch(u,{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()})))
+ .then(([j,t])=>{jobs=Array.isArray(j)?j:[];todos=Array.isArray(t)?t:[];render()})
+ .catch(()=>{$('queue').innerHTML='<li class="meta">Job data could not be loaded. Refresh the page.</li>'});
+}
+</script>
+</body>
+</html>
