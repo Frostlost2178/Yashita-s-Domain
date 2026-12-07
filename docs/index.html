@@ -30,8 +30,12 @@ p{margin:0}
 .band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
 .wrap{max-width:1240px;margin:0 auto}
 .top{background:var(--g);color:#fff;padding-bottom:0}
-.who{display:flex;align-items:center;gap:clamp(14px,2vw,24px)}
-.avatar{flex:none;width:clamp(64px,8vw,96px);height:auto;aspect-ratio:1;border-radius:50%;object-fit:cover;background:#fff;border:3px solid var(--lime)}
+.top{position:relative}
+.avatar{position:absolute;top:clamp(24px,4vw,56px);left:max(5vw,16px);width:180px;height:180px;border-radius:50%;object-fit:cover;background:#fff;border:4px solid var(--lime)}
+@media(min-width:1700px){.avatar{left:calc((100% - 1240px)/2 - 220px)}}
+@media(max-width:1699px){.top .wrap{padding-left:212px}}
+@media(max-width:1100px){.avatar{width:130px;height:130px}.top .wrap{padding-left:156px}}
+@media(max-width:700px){.avatar{position:static;display:block;width:110px;height:110px;margin-bottom:16px}.top .wrap{padding-left:0}}
 .lede{color:#d3e6df;margin-top:12px;max-width:64ch}
 .figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5em,1fr));margin-top:28px;border-top:1px solid #2a7a6c}
 .fig{padding:16px 16px 20px 0}
@@ -125,9 +129,8 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px}
 </style>
 </head>
 <body>
-<header class="band top"><div class="wrap">
-  <div class="who"><img class="avatar" src="assets/avatar.png" alt="Avatar" width="96" height="96">
-  <h1>Gaurav Kumar's application desk</h1></div>
+<header class="band top"><img class="avatar" src="assets/avatar.png" alt="Avatar" width="180" height="180"><div class="wrap">
+  <h1>Gaurav Kumar's application desk</h1>
   <p class="lede">Gap-year roles in Sacramento, Davis, Rocklin, Elk Grove and remote, ranked by how much each one builds a law school application aimed at small business and transactional law.</p>
   <div class="figs">
     <div class="fig hot"><b id="fNext">–</b><span id="fNextL">Next deadline</span></div>
