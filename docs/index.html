@@ -113,13 +113,6 @@ summary{cursor:pointer;font-weight:600;min-height:32px}
 .method{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px}
 .rule{display:grid;grid-template-columns:3.2em minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
 .rule b{font:800 22px/1 "Inter Tight",sans-serif;white-space:nowrap}
-.gpa{display:grid;grid-template-columns:repeat(auto-fit,minmax(8.5em,1fr));gap:12px;margin:14px 0}
-.gpa div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px}
-.gpa b{display:block;font:800 30px/1.1 "Inter Tight",sans-serif}
-.trend .r{display:grid;grid-template-columns:6.5em minmax(0,1fr) 3em;gap:10px;align-items:center;font-size:14px;margin:4px 0}
-.trend .r span:last-child{text-align:right;font-variant-numeric:tabular-nums}
-.trend .t{height:10px;background:var(--line);border-radius:3px;overflow:hidden}
-.trend .t i{display:block;height:100%;background:var(--acc)}
 .empty{padding:18px;border:1px dashed var(--line);border-radius:10px;color:var(--mut)}
 footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px}
 #msg{min-height:1.4em;font-size:14px;color:var(--mut);margin-top:8px}
@@ -133,7 +126,6 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px}
   <h1>Gaurav Kumar's application desk</h1>
   <p class="lede">Gap-year roles in Sacramento, Davis, Rocklin, Elk Grove and remote, ranked by how much each one builds a law school application aimed at small business and transactional law.</p>
   <div class="figs">
-    <div class="fig"><b>3.68</b><span>LSAC GPA</span></div>
     <div class="fig hot"><b id="fNext">–</b><span id="fNextL">Next deadline</span></div>
     <div class="fig"><b id="fReady">–</b><span>Ready to send</span></div>
     <div class="fig"><b id="fOpen">–</b><span>Open jobs</span></div>
@@ -193,11 +185,12 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px}
     <p class="sub" style="margin-top:12px">70 or more, or a deadline within 2 days: apply today. 55 to 69: this week. Law school value of 2 or less: only if time allows.</p>
   </div>
   <div>
-    <h2>GPA, the way LSAC sees it</h2>
-    <div class="gpa"><div><b>3.68</b><span class="meta">LSAC cumulative</span></div><div><b>3.66</b><span class="meta">UCSD degree GPA</span></div><div><b>120</b><span class="meta">Semester units</span></div></div>
-    <p>LSAC counts every graded college course: UCSD's 165 quarter units plus 10 community college units, all A's. A+ counts as 4.33, and both attempts of a retaken course count.</p>
-    <div class="trend" id="trend" style="margin-top:14px"></div>
-    <p class="meta" style="margin-top:8px">UCSD term GPAs, showing the climb after 2022.</p>
+    <h2>What makes a job worth it</h2>
+    <p class="sub">The questions behind every law school value rating.</p>
+    <div class="rule"><b>1</b><span><strong>Business or transactional work.</strong> Contracts, leases, entity formation, real estate, compliance or small business programs build the story most directly.</span></div>
+    <div class="rule"><b>2</b><span><strong>An attorney who sees the work.</strong> A supervising lawyer can write a recommendation that speaks to legal ability.</span></div>
+    <div class="rule"><b>3</b><span><strong>Twelve months or more.</strong> A role held long enough to show growth reads better than several short ones.</span></div>
+    <div class="rule"><b>4</b><span><strong>Close to home.</strong> Sacramento, Davis, Rocklin, Elk Grove and nearby, or remote.</span></div>
   </div>
 </div></section>
 <footer class="band"><div class="wrap">Updated daily. Job details come from each employer's posting; open the posting to confirm it is still accepting applications.</div></footer>
@@ -214,8 +207,6 @@ const days=k=>Math.round((P(k)-P(TK))/864e5);
 const fmt=k=>P(k).toLocaleDateString('en-US',{month:'short',day:'numeric'});
 const STAT=['Not started','Materials ready','Applied','Interview','Offer','Closed or passed'];
 const DONE=['Applied','Interview','Offer','Closed or passed'];
-const terms=[["Sum '21",4.00],["Fall '21",3.91],["Win '22",3.77],["Spr '22",2.92],["Fall '22",2.88],["Win '23",3.56],["Spr '23",3.53],["Sum '23",3.89],["Fall '23",4.00],["Win '24",3.70],["Spr '24",3.50],["Sum '24",3.57],["Fall '24",3.50],["Win '25",3.66],["Spr '25",3.85]];
-$('trend').innerHTML=terms.map(t=>`<div class="r"><span>${t[0]}</span><span class="t"><i style="width:${(t[1]-2)/2*100}%"></i></span><span>${t[1].toFixed(2)}</span></div>`).join('');
 
 let jobs=[],todos=[],store={status:{},done:{},extra:[]};
 try{store=Object.assign(store,JSON.parse(localStorage.getItem('gk-desk')||'{}'))}catch{}
