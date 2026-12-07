@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Gaurav Kumar Application Desk</title>
 <meta name="description" content="Gap-year job search for law school: small business and transactional law, Sacramento area.">
+<link rel="icon" type="image/png" href="assets/avatar.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -29,6 +30,8 @@ p{margin:0}
 .band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
 .wrap{max-width:1240px;margin:0 auto}
 .top{background:var(--g);color:#fff;padding-bottom:0}
+.who{display:flex;align-items:center;gap:clamp(14px,2vw,24px)}
+.avatar{flex:none;width:clamp(64px,8vw,96px);height:auto;aspect-ratio:1;border-radius:50%;object-fit:cover;background:#fff;border:3px solid var(--lime)}
 .lede{color:#d3e6df;margin-top:12px;max-width:64ch}
 .figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5em,1fr));margin-top:28px;border-top:1px solid #2a7a6c}
 .fig{padding:16px 16px 20px 0}
@@ -123,7 +126,8 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px}
 </head>
 <body>
 <header class="band top"><div class="wrap">
-  <h1>Gaurav Kumar's application desk</h1>
+  <div class="who"><img class="avatar" src="assets/avatar.png" alt="Avatar" width="96" height="96">
+  <h1>Gaurav Kumar's application desk</h1></div>
   <p class="lede">Gap-year roles in Sacramento, Davis, Rocklin, Elk Grove and remote, ranked by how much each one builds a law school application aimed at small business and transactional law.</p>
   <div class="figs">
     <div class="fig hot"><b id="fNext">–</b><span id="fNextL">Next deadline</span></div>
