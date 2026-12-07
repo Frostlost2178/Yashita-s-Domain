@@ -138,7 +138,7 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px}
   <div>
     <h2>Apply next</h2>
     <p class="sub">Each bar is a job's apply-next score out of 100. The colors show where the points come from.</p>
-    <div class="legend"><span><i style="background:var(--c1)"></i>Law school value</span><span><i style="background:var(--c2)"></i>Deadline</span><span><i style="background:var(--c3)"></i>Materials ready</span><span><i style="background:var(--c4)"></i>No exam needed</span><span><i style="background:var(--c5)"></i>Freshly posted</span></div>
+    <div class="legend"><span><i style="background:var(--c1)"></i>Law school value</span><span><i style="background:var(--c4)"></i>Realistic shot</span><span><i style="background:var(--c2)"></i>Deadline</span><span><i style="background:var(--c3)"></i>Materials ready</span><span><i style="background:var(--c5)"></i>Freshly posted</span></div>
     <ol class="q" id="queue"></ol>
   </div>
   <aside class="panel">
@@ -153,7 +153,7 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px}
   <div class="tools">
     <input type="search" id="q" placeholder="Search employer, title or keyword" aria-label="Search jobs">
     <label class="meta" for="sort">Sort by</label>
-    <select id="sort"><option value="score">Apply-next score</option><option value="deadline">Deadline</option><option value="fit">Law school value</option><option value="pay">Pay</option><option value="newest">Newest</option><option value="employer">Employer A to Z</option></select>
+    <select id="sort"><option value="score">Apply-next score</option><option value="deadline">Deadline</option><option value="fit">Law school value</option><option value="chance">Realistic shot</option><option value="pay">Pay</option><option value="newest">Newest</option><option value="employer">Employer A to Z</option></select>
   </div>
   <div class="chips" id="chips"></div>
   <div class="jobs" id="jobList"></div>
@@ -177,12 +177,12 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px}
   <div>
     <h2>How the apply-next score works</h2>
     <p class="sub">Out of 100. Law school value carries the most weight, because the point of every job is a stronger, more coherent application.</p>
-    <div class="rule"><b>40</b><span><strong>Law school value.</strong> 5 = transactional or business legal work under attorneys; 4 = legal work with attorney supervision or small business law; 3 = state legal office or court support; 2 = intake or litigation support; 1 = weak link.</span></div>
-    <div class="rule"><b>25</b><span><strong>Deadline.</strong> 25 if it closes within 2 days, 20 within a week, 12 within two weeks, 6 later. Open-until-filled jobs get 8, since they can close any day.</span></div>
-    <div class="rule"><b>15</b><span><strong>Materials ready.</strong> 15 when the cover letter and resume are done, 5 when not started.</span></div>
-    <div class="rule"><b>10</b><span><strong>No exam needed.</strong> 10 when you can apply today, 3 when a state exam or eligibility step comes first.</span></div>
+    <div class="rule"><b>35</b><span><strong>Law school value.</strong> 5 = business or transactional legal work, such as reviewing business filings or contracts; 4 = legal compliance or legal work under attorneys; 3 = state legal office, court or records work with legal rules; 2 = intake, litigation support or general analysis; 1 = weak link.</span></div>
+    <div class="rule"><b>25</b><span><strong>Realistic shot.</strong> How well your degree and experience meet the stated minimum qualifications. 5 = entry level, you meet everything; 3 = you qualify but others may have more direct experience; 1 = asks for experience you don't have yet.</span></div>
+    <div class="rule"><b>20</b><span><strong>Deadline.</strong> 20 if it closes within 2 days, 16 within a week, 10 within two weeks, 5 later. Open-until-filled jobs get 6, since they can close any day.</span></div>
+    <div class="rule"><b>10</b><span><strong>Materials ready.</strong> 10 when the application documents are done, 4 when not started.</span></div>
     <div class="rule"><b>10</b><span><strong>Freshly posted.</strong> 10 if posted in the last week, 6 within three weeks, 2 older. Early applicants get read first.</span></div>
-    <p class="sub" style="margin-top:12px">70 or more, or a deadline within 2 days: apply today. 55 to 69: this week. Law school value of 2 or less: only if time allows.</p>
+    <p class="sub" style="margin-top:12px">70 or more, or a deadline within 2 days: apply today. 55 to 69: this week. Law school value of 2 or less: only if time allows. A realistic shot of 1 is marked as a long shot.</p>
   </div>
   <div>
     <h2>What makes a job worth it</h2>
@@ -217,18 +217,19 @@ const F={q:'',sort:'score',sector:'All',status:'Active',noexam:false};
 
 function status(j){return store.status[j.id]||j.status||'Not started'}
 function parts(j){
-  const fit=(j.fit||0)/5*40;
-  let dl=8;if(j.deadline){const d=days(j.deadline);dl=d<0?0:d<=2?25:d<=7?20:d<=14?12:6}
-  const st=status(j),ready=st==='Materials ready'?15:st==='Not started'?5:0;
-  const ease=j.needsExam?3:10;
+  const fit=(j.fit||0)/5*35;
+  const chance=(j.chance||3)/5*25;
+  let dl=6;if(j.deadline){const d=days(j.deadline);dl=d<0?0:d<=2?20:d<=7?16:d<=14?10:5}
+  const st=status(j),ready=st==='Materials ready'?10:st==='Not started'?4:0;
   const ref=j.posted||j.added;const age=ref?-days(ref):30;const fresh=age<=7?10:age<=21?6:2;
-  return[fit,dl,ready,ease,fresh];
+  return[fit,chance,dl,ready,fresh];
 }
+const CHANCE=['','Long shot','Stretch','Fair','Good','Strong'];
 const score=j=>Math.round(parts(j).reduce((a,b)=>a+b,0));
 const expired=j=>j.deadline&&days(j.deadline)<0;
 const active=j=>!DONE.includes(status(j))&&!expired(j);
-function tier(j){const s=score(j);if(!active(j))return['Done','t-low'];if(j.deadline&&days(j.deadline)<=2||s>=70)return['Apply today','t-today'];if((j.fit||0)<=2)return['If time allows','t-low'];if(s>=55)return['This week','t-week'];return['Backlog','t-back']}
-const COLS=['var(--c1)','var(--c2)','var(--c3)','var(--c4)','var(--c5)'];
+function tier(j){const s=score(j);if(!active(j))return['Done','t-low'];if((j.chance||3)<=1)return['Long shot','t-low'];if(j.deadline&&days(j.deadline)<=2||s>=70)return['Apply today','t-today'];if((j.fit||0)<=2)return['If time allows','t-low'];if(s>=55)return['This week','t-week'];return['Backlog','t-back']}
+const COLS=['var(--c1)','var(--c4)','var(--c2)','var(--c3)','var(--c5)'];
 const stack=(j,cls)=>`<span class="${cls}">${parts(j).map((p,i)=>p?`<i style="width:${p}%;background:${COLS[i]}"></i>`:'').join('')}</span>`;
 const allTodos=()=>[...todos,...store.extra].map(t=>({...t,done:store.done[t.id]??t.done}));
 
@@ -266,12 +267,12 @@ function list(){
     if(F.noexam&&j.needsExam)return false;
     if(F.q){const h=[j.title,j.employer,j.location,j.summary,j.why,j.sector].join(' ').toLowerCase();if(!F.q.toLowerCase().split(/\s+/).every(w=>h.includes(w)))return false}
     return true});
-  const by={score:(a,b)=>score(b)-score(a),deadline:(a,b)=>(a.deadline||'9').localeCompare(b.deadline||'9')||score(b)-score(a),fit:(a,b)=>(b.fit||0)-(a.fit||0)||score(b)-score(a),pay:(a,b)=>(b.payAnnual||0)-(a.payAnnual||0),newest:(a,b)=>(b.posted||b.added||'').localeCompare(a.posted||a.added||''),employer:(a,b)=>a.employer.localeCompare(b.employer)};
+  const by={score:(a,b)=>score(b)-score(a),deadline:(a,b)=>(a.deadline||'9').localeCompare(b.deadline||'9')||score(b)-score(a),fit:(a,b)=>(b.fit||0)-(a.fit||0)||score(b)-score(a),chance:(a,b)=>(b.chance||3)-(a.chance||3)||score(b)-score(a),pay:(a,b)=>(b.payAnnual||0)-(a.payAnnual||0),newest:(a,b)=>(b.posted||b.added||'').localeCompare(a.posted||a.added||''),employer:(a,b)=>a.employer.localeCompare(b.employer)};
   l.sort(by[F.sort]);
   $('count').textContent=`${l.length} of ${jobs.length} jobs`;
   $('jobList').innerHTML=l.length?l.map(j=>{const s=score(j),[t,c]=tier(j),u=safe(j.url),p=parts(j),dd=j.deadline?days(j.deadline):null,st=status(j);return `<article class="job" id="job-${esc(j.id)}">
     <div class="jh"><div><h3>${esc(j.title)}<span class="tier ${c}">${t}</span></h3><div class="co">${esc(j.employer)} · ${esc(j.location)}</div></div><div class="badge" style="--p:${s}" title="Apply-next score"><span>${s}</span></div></div>
-    <div>${stack(j,'mini')}<p class="why-score" style="margin-top:6px">Value ${Math.round(p[0])} · Deadline ${p[1]} · Ready ${p[2]} · Ease ${p[3]} · Fresh ${p[4]}</p></div>
+    <div>${stack(j,'mini')}<p class="why-score" style="margin-top:6px">Value ${Math.round(p[0])} · Chance ${Math.round(p[1])} · Deadline ${p[2]} · Ready ${p[3]} · Fresh ${p[4]}</p>${j.chanceNote?`<p class="why-score"><strong>Your chance: ${CHANCE[j.chance||3]}.</strong> ${esc(j.chanceNote)}</p>`:''}</div>
     <div class="kv"><span><b>Pay</b> ${esc(j.pay||'Not listed')}</span><span><b>Deadline</b> ${j.deadline?`${fmt(j.deadline)}${dd!==null&&dd<=3&&dd>=0?' <span class="pill soon">Soon</span>':''}`:esc(j.deadlineNote||'Open until filled')}</span><span class="pill">${esc(j.sector||'')}</span>${j.needsExam?'<span class="pill warn">Exam first</span>':''}</div>
     <div><div class="lab">The job</div><p>${esc(j.summary)}</p></div>
     <div><div class="lab">Why it helps your application</div><p>${esc(j.why)}</p></div>

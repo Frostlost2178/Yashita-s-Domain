@@ -10,5 +10,10 @@
 {"id":"t10","text":"Check careers pages of Sacramento business firms (Boutin Jones, Downey Brand, Weintraub Tobin, Kronick Moskovitz) for assistant or clerk openings","due":"2026-12-12","done":false},
 {"id":"t11","text":"Take the CalCareers Legal Analyst exam, then apply to DDS Legal Analyst (STD 678 + resume, JC-541287)","due":"2026-12-12","done":false},
 {"id":"t12","text":"Take the CalCareers Legal Secretary exam, then apply to Caltrans Legal Secretary (JC-539301)","due":"2026-12-12","done":false},
+{"id":"t13","text":"Take the CalCareers Program Technician III exam, then apply to Secretary of State Business Programs (JC-541885, SOQ ready)","due":"2026-12-15","done":false},
+{"id":"t14","text":"After the Analyst I exam, apply to DGS Building Standards Commission Analyst I (JC-541178, SOQ ready)","due":"2026-12-12","done":false},
+{"id":"t15","text":"Line up two references, take the Program Technician II exam, then apply to DOJ FBI Response Unit (JC-541368)","due":"2026-12-14","done":false},
+{"id":"t16","text":"After the Analyst I exam, apply to Secretary of State Campaign Finance Analyst (JC-541790, questionnaire ready)","due":"2026-12-16","done":false},
+{"id":"t17","text":"Get a typing certificate and take the Senior Legal Typist exam, then apply to DIR workers' comp (JC-541766)","due":"2026-12-16","done":false},
 {"id":"t8","text":"Connect Google Calendar and Gmail to Claude so deadlines and reminders sync","due":"2026-12-07","done":true}
 ]
